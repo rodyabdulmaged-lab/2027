@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مفاجأة رأس السنة</title>
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: rgba(255, 255, 255, 0.08);
+            --text-color: #f8fafc;
+            --accent-color: #f43f5e;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #0f172a, #312e81, #0f172a);
+            color: var(--text-color);
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .screen {
+            position: absolute;
+            transition: opacity 0.5s ease-in-out, transform 0.5s ease-in-out;
+            width: 90%;
+            max-width: 450px;
+        }
+
+        .hidden {
+            opacity: 0;
+            pointer-events: none;
+            transform: scale(0.95);
+        }
+
+        .container {
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            padding: 2.5rem 1.5rem;
+            border-radius: 20px;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+        }
+
+        h1 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            color: #fb7185;
+        }
+
+        p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 2rem;
+        }
+
+        input[type="password"] {
+            width: 80%;
+            padding: 12px;
+            margin-bottom: 1.5rem;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            text-align: center;
+            font-size: 1.2rem;
+            outline: none;
+        }
+
+        input[type="password"]::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        button {
+            background: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        button:hover {
+            background: #e11d48;
+        }
+
+        .envelope {
+            cursor: pointer;
+            font-size: 5rem;
+            animation: float 3s ease-in-out infinite;
+            display: inline-block;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        audio {
+            margin-top: 1.5rem;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- الشاشة الأولى: الباسورد -->
+    <div id="password-screen" class="screen container">
+        <h1>مفاجأة خاصة</h1>
+        <p>اكتب رقم السنة عشان تفتح المفاجأة</p>
+        <input type="password" id="password-input" placeholder="السنة">
+        <br>
+        <button onclick="checkPassword()">فتح</button>
+        <p id="error-msg" style="color: #f87171; margin-top: 1rem; font-size: 0.9rem; display: none;">الباسورد غلط، جرب تاني</p>
+    </div>
+
+    <!-- الشاشة الثانية: الظرف -->
+    <div id="envelope-screen" class="screen container hidden">
+        <p>لك رسالة خاصة...</p>
+        <div class="envelope" onclick="openEnvelope()">💌</div>
+        <p style="font-size: 0.9rem; color: rgba(255,255,255,0.7);">اضغط على الظرف</p>
+    </div>
+
+    <!-- الشاشة الثالثة: الرسالة والأغنية -->
+    <div id="message-screen" class="screen container hidden">
+        <h2 style="color: #fb7185; margin-bottom: 1rem;">روح قلبي وحياتي</h2>
+        <p id="message-text">أنا عاوزه اقولك أنا كل يوم بحبك أكتر من اليوم اللي قبله وحبي ليك بيزيد يوم عن يوم عمري ما كنت أتخيل إني أحب حد بالشكل ده وكل يوم بحمد ربنا إنك في حياتي وبدعيه إننا نفضل مع بعض وما أبعدش عنك أبدًا ربنا يخليك ليا وما يحرمنيش منك ونفضل مع بعض العمر كله عارفة إن مش كل الأيام هتكون حلوة وإن ممكن نختلف ونتخانق ونزعل من بعض بس مهما حصل مش عايزانا نبعد عن بعض ونفضل دايمًا متمسكين ببعض ونعدّي أي حاجة سوا أنا مش عايزة من الدنيا غير إنك تفضل جنبي ونكمل حياتنا مع بعض ونفضل سند لبعض مهما حصل ومهما الدنيا صعّبت علينا.</p>
+        
+        <audio id="love-song" controls>
+            <source src="https://example.com/song.mp3" type="audio/mpeg">
+        </audio>
+    </div>
+
+    <script>
+        function checkPassword() {
+            const password = document.getElementById('password-input').value;
+            if (password === '2027') {
+                document.getElementById('password-screen').classList.add('hidden');
+                document.getElementById('envelope-screen').classList.remove('hidden');
+            } else {
+                document.getElementById('error-msg').style.display = 'block';
+            }
+        }
+
+        function openEnvelope() {
+            document.getElementById('envelope-screen').classList.add('hidden');
+            document.getElementById('message-screen').classList.remove('hidden');
+            const audio = document.getElementById('love-song');
+            audio.play();
+        }
+    </script>
+</body>
+</html>
